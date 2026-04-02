@@ -57,18 +57,18 @@ export function NavBar() {
         style={{
           maxWidth: "1100px",
           width: "100%",
-          background: scrolled ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.55)",
+          background: scrolled ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.65)",
           backdropFilter: scrolled ? "blur(28px)" : "blur(20px)",
           WebkitBackdropFilter: scrolled ? "blur(28px)" : "blur(20px)",
-          border: "1px solid rgba(255,255,255,0.75)",
+          border: "1px solid rgba(255,255,255,0.8)",
           borderRadius: "100px",
           padding: "10px 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           boxShadow: scrolled
-            ? "0 4px 40px rgba(7,102,83,0.18)"
-            : "0 4px 32px rgba(7,102,83,0.1), 0 1px 0 rgba(255,255,255,0.8) inset",
+            ? "0 4px 40px rgba(7,102,83,0.14)"
+            : "0 4px 24px rgba(7,102,83,0.08)",
           transition: "background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease",
         }}
       >
@@ -119,7 +119,7 @@ export function NavBar() {
         <a
           href="#cta"
           style={{
-            background: "linear-gradient(160deg, #c4e038 0%, #4ab830 35%, #2e7858 65%, #7aaab8 100%)",
+            background: "#1f4a34",
             color: "#ffffff",
             fontSize: "14px",
             fontWeight: 600,

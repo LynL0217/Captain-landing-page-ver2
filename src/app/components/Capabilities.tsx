@@ -49,12 +49,9 @@ export function Capabilities() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={vp}
         transition={{ duration: 0.6, ease }}
+        className="mono-label"
         style={{
-          color: "#8AAD66",
-          fontSize: "13px",
-          fontWeight: 700,
-          letterSpacing: "3px",
-          textTransform: "uppercase",
+          color: "#076653",
           marginBottom: "28px",
         }}
       >
@@ -132,10 +129,11 @@ export function Capabilities() {
             <div style={{ position: "relative", display: "inline-flex", marginBottom: "20px" }}>
               <span
                 style={{
-                  fontSize: "44px",
-                  fontWeight: 800,
-                  color: "rgba(7,102,83,0.08)",
-                  letterSpacing: "-0.04em",
+                  fontFamily: "'Space Mono', monospace",
+                  fontSize: "40px",
+                  fontWeight: 400,
+                  color: "rgba(111,196,176,0.12)",
+                  letterSpacing: "0",
                   lineHeight: 1,
                 }}
               >

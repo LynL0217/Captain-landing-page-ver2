@@ -49,12 +49,9 @@ export function Problem() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={vp}
         transition={{ duration: 0.6, ease }}
+        className="mono-label"
         style={{
           color: "#076653",
-          fontSize: "13px",
-          fontWeight: 700,
-          letterSpacing: "3px",
-          textTransform: "uppercase",
           marginBottom: "28px",
         }}
       >

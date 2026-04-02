@@ -64,12 +64,9 @@ export function WorkflowInAction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={vp}
           transition={{ duration: 0.6, ease }}
+          className="mono-label"
           style={{
-            color: "#8AAD66",
-            fontSize: "13px",
-            fontWeight: 700,
-            letterSpacing: "3px",
-            textTransform: "uppercase",
+            color: "#076653",
             marginBottom: "28px",
           }}
         >
@@ -123,7 +120,7 @@ export function WorkflowInAction() {
               background: "rgba(255,255,255,0.65)",
               backdropFilter: "blur(16px)",
               WebkitBackdropFilter: "blur(16px)",
-              border: "1px solid rgba(255,255,255,0.85)",
+              border: "1px solid rgba(255,255,255,0.7)",
               borderRadius: "14px",
               padding: "15px 20px",
               display: "flex",
@@ -139,13 +136,15 @@ export function WorkflowInAction() {
             </span>
             <span
               style={{
-                background: "linear-gradient(135deg, #076653, #498428)",
-                color: "#ffffff",
-                fontSize: "12px",
-                fontWeight: 600,
+                fontFamily: "'Space Mono', monospace",
+                background: "#1f4a34",
+                color: "#8AAD66",
+                fontSize: "10px",
+                fontWeight: 400,
                 padding: "6px 14px",
-                borderRadius: "8px",
+                borderRadius: "3px",
                 whiteSpace: "nowrap",
+                letterSpacing: "0.05em",
               }}
             >
               Create Plan ✓
@@ -208,7 +207,7 @@ export function WorkflowInAction() {
                     whileHover={{ y: -3, boxShadow: "0 10px 32px rgba(7,102,83,0.15)" }}
                     style={{
                       flex: 1,
-                      background: isHuman ? "rgba(255,245,240,0.6)" : "rgba(245,248,255,0.5)",
+                      background: isHuman ? "rgba(111,196,176,0.07)" : "rgba(91,173,168,0.06)",
                       backdropFilter: "blur(12px)",
                       WebkitBackdropFilter: "blur(12px)",
                       border: `1px solid ${isHuman ? "rgba(7,102,83,0.35)" : "rgba(91,173,168,0.35)"}`,
@@ -227,13 +226,14 @@ export function WorkflowInAction() {
                         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 * i + 0.2 }}
                         style={{
                           display: "inline-block",
-                          fontSize: "10px",
-                          fontWeight: 700,
+                          fontFamily: "'Space Mono', monospace",
+                          fontSize: "9px",
+                          fontWeight: 400,
                           letterSpacing: "0.1em",
                           color: isHuman ? "#076653" : "#5BADA8",
-                          background: isHuman ? "rgba(7,102,83,0.15)" : "rgba(91,173,168,0.18)",
+                          background: isHuman ? "rgba(111,196,176,0.1)" : "rgba(91,173,168,0.12)",
                           padding: "3px 8px",
-                          borderRadius: "100px",
+                          borderRadius: "3px",
                         }}
                       >
                         {step.type}
@@ -262,7 +262,7 @@ export function WorkflowInAction() {
               background: "rgba(255,255,255,0.55)",
               backdropFilter: "blur(12px)",
               WebkitBackdropFilter: "blur(12px)",
-              border: "1px solid rgba(255,255,255,0.75)",
+              border: "1px solid rgba(255,255,255,0.7)",
               borderRadius: "14px",
               padding: "22px 26px",
               boxShadow: "0 4px 24px rgba(7,102,83,0.08)",

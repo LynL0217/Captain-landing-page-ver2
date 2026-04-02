@@ -24,7 +24,7 @@ export function FinalCTA() {
           width: "70vw",
           height: "70vw",
           background:
-            "radial-gradient(ellipse at 45% 45%, rgba(212,224,23,0.32) 0%, rgba(212,224,23,0.18) 30%, rgba(212,224,23,0.15) 55%, transparent 75%)",
+            "radial-gradient(ellipse at 45% 45%, rgba(111,196,176,0.12) 0%, rgba(111,196,176,0.06) 30%, rgba(111,196,176,0.04) 55%, transparent 75%)",
           filter: "blur(56px)",
           pointerEvents: "none",
           borderRadius: "50%",
@@ -79,7 +79,7 @@ export function FinalCTA() {
           }}
           style={{
             display: "inline-block",
-            background: "linear-gradient(160deg, #c4e038 0%, #4ab830 35%, #2e7858 65%, #7aaab8 100%)",
+            background: "#1f4a34",
             color: "#ffffff",
             fontSize: "17px",
             fontWeight: 600,

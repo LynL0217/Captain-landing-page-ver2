@@ -12,7 +12,7 @@ const steps = [
       </svg>
     ),
     iconColor: "#076653",
-    iconBg: "rgba(7,102,83,0.1)",
+    iconBg: "rgba(111,196,176,0.12)",
     title: "Describe what you need",
     description: "Type a task in plain language. No tickets, no subtasks. Just say what done looks like.",
   },
@@ -25,7 +25,7 @@ const steps = [
       </svg>
     ),
     iconColor: "#8AAD66",
-    iconBg: "rgba(138,173,102,0.15)",
+    iconBg: "rgba(138,173,102,0.12)",
     title: "Captain builds the plan",
     description: "Captain generates a step-by-step workflow, assigning each step to the right AI agent or human — automatically.",
   },
@@ -39,7 +39,7 @@ const steps = [
       </svg>
     ),
     iconColor: "#8AAD66",
-    iconBg: "rgba(138,173,102,0.15)",
+    iconBg: "rgba(138,173,102,0.12)",
     title: "Humans and AI execute together",
     description: "AI steps run automatically. Human steps land in their inbox with full context. Nothing is missed.",
   },
@@ -59,12 +59,9 @@ export function HowItWorks() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={vp}
         transition={{ duration: 0.6, ease }}
+        className="mono-label"
         style={{
-          color: "#8AAD66",
-          fontSize: "13px",
-          fontWeight: 700,
-          letterSpacing: "3px",
-          textTransform: "uppercase",
+          color: "#076653",
           marginBottom: "28px",
         }}
       >
@@ -106,7 +103,7 @@ export function HowItWorks() {
               background: "rgba(255,255,255,0.45)",
               backdropFilter: "blur(16px)",
               WebkitBackdropFilter: "blur(16px)",
-              border: "1px solid rgba(255,255,255,0.72)",
+              border: "1px solid rgba(255,255,255,0.7)",
               borderRadius: "24px",
               padding: "24px",
               boxShadow: "0 8px 40px rgba(7,102,83,0.1)",
@@ -121,10 +118,11 @@ export function HowItWorks() {
                 position: "absolute",
                 top: "-8px",
                 right: "20px",
-                fontSize: "80px",
-                fontWeight: 800,
-                color: "rgba(7,102,83,0.08)",
-                letterSpacing: "-0.05em",
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "72px",
+                fontWeight: 400,
+                color: "rgba(111,196,176,0.1)",
+                letterSpacing: "-0.02em",
                 lineHeight: 1,
                 userSelect: "none",
               }}

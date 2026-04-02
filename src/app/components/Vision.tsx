@@ -71,12 +71,9 @@ export function Vision() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={vp}
           transition={{ duration: 0.6, ease }}
+          className="mono-label"
           style={{
-            color: "#8AAD66",
-            fontSize: "11px",
-            fontWeight: 700,
-            letterSpacing: "0.13em",
-            textTransform: "uppercase",
+            color: "#076653",
             marginBottom: "24px",
           }}
         >
@@ -156,14 +153,11 @@ export function Vision() {
                 />
               )}
               <p
+                className="mono-label"
                 style={{
-                  color: p.color,
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
+                  color: "#076653",
                   marginBottom: "10px",
-                  opacity: p.active ? 1 : 0.7,
+                  opacity: p.active ? 1 : 0.6,
                 }}
               >
                 {p.phase}

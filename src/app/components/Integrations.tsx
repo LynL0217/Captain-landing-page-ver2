@@ -37,10 +37,10 @@ function MarqueePill({ name, color }: { name: string; color: string }) {
         display: "inline-flex",
         alignItems: "center",
         gap: "8px",
-        background: "rgba(255,255,255,0.7)",
+        background: "rgba(255,255,255,0.65)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        border: "1px solid rgba(255,255,255,0.85)",
+        border: "1px solid rgba(255,255,255,0.7)",
         borderRadius: "12px",
         padding: "10px 18px",
         boxShadow: "0 2px 12px rgba(7,102,83,0.08)",
@@ -84,7 +84,7 @@ function MarqueeRow({ items, reverse = false }: { items: typeof row1; reverse?: 
           inset: "0",
           left: 0,
           width: "120px",
-          background: "linear-gradient(to right, rgba(212,224,23,0.9), transparent)",
+          background: "linear-gradient(to right, rgba(245,244,239,0.95), transparent)",
           zIndex: 2,
           pointerEvents: "none",
         }}
@@ -96,7 +96,7 @@ function MarqueeRow({ items, reverse = false }: { items: typeof row1; reverse?: 
           left: "auto",
           right: 0,
           width: "120px",
-          background: "linear-gradient(to left, rgba(212,224,23,0.9), transparent)",
+          background: "linear-gradient(to left, rgba(245,244,239,0.95), transparent)",
           zIndex: 2,
           pointerEvents: "none",
         }}
@@ -127,12 +127,9 @@ export function Integrations() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={vp}
           transition={{ duration: 0.6, ease }}
+          className="mono-label"
           style={{
             color: "#076653",
-            fontSize: "13px",
-            fontWeight: 700,
-            letterSpacing: "3px",
-            textTransform: "uppercase",
             marginBottom: "28px",
           }}
         >

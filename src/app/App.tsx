@@ -1,7 +1,7 @@
 import "./animations.css";
 import { useEffect, useState } from "react";
 import { NavBar } from "./components/NavBar";
-import { Hero } from "./components/Hero";
+import { ParticleHero } from "./components/ParticleHero";
 import { Problem } from "./components/Problem";
 import { HowItWorks } from "./components/HowItWorks";
 import { WorkflowInAction } from "./components/WorkflowInAction";
@@ -21,7 +21,7 @@ const blobs = [
       width: "55vw",
       height: "55vw",
       background:
-        "radial-gradient(circle, rgba(138,173,102,0.18) 0%, rgba(138,173,102,0.1) 50%, transparent 75%)",
+        "radial-gradient(circle, rgba(138,173,102,0.12) 0%, rgba(138,173,102,0.12) 50%, transparent 75%)",
       filter: "blur(80px)",
       opacity: 0.6,
       animationName: "floatA",
@@ -116,7 +116,7 @@ function SectionDivider() {
         style={{
           height: "1px",
           background:
-            "linear-gradient(to right, transparent, rgba(212,224,23,0.35) 20%, rgba(255,255,255,0.55) 50%, rgba(212,224,23,0.35) 80%, transparent)",
+            "linear-gradient(to right, transparent, rgba(7,102,83,0.2) 20%, rgba(255,255,255,0.6) 50%, rgba(7,102,83,0.2) 80%, transparent)",
         }}
       />
     </div>
@@ -146,7 +146,7 @@ function ScrollProgress() {
         right: 0,
         height: "3px",
         zIndex: 200,
-        background: "rgba(212,224,23,0.4)",
+        background: "rgba(212,224,23,0.3)",
       }}
     >
       <div
@@ -166,9 +166,9 @@ export default function App() {
     <div
       style={{
         background:
-          "linear-gradient(160deg, #fce8e3 0%, #fdf6f0 25%, #fdfaf4 50%, #f0f8e4 75%, #e2f5d0 100%)",
+          "linear-gradient(160deg, #faf8f2 0%, #f5f7f0 25%, #f8faf4 50%, #f0f6e8 75%, #edf4e2 100%)",
         minHeight: "100vh",
-        fontFamily: "'Geist', 'Inter', sans-serif",
+        fontFamily: "'Space Grotesk', sans-serif",
         overflowX: "hidden",
         position: "relative",
       }}
@@ -195,21 +195,7 @@ export default function App() {
       <div style={{ position: "relative", zIndex: 1 }}>
         <NavBar />
         <main>
-          <Hero />
-
-          {/* Wide lavender blend between Hero and Problem */}
-          <div
-            style={{
-              height: "160px",
-              marginTop: "-80px",
-              marginBottom: "-80px",
-              background:
-                "linear-gradient(to bottom, transparent 0%, rgba(138,173,102,0.22) 18%, rgba(138,173,102,0.52) 38%, rgba(138,173,102,0.62) 50%, rgba(138,173,102,0.55) 62%, rgba(138,173,102,0.32) 80%, transparent 100%)",
-              pointerEvents: "none",
-              position: "relative",
-              zIndex: 1,
-            }}
-          />
+          <ParticleHero />
 
           <Problem />
           <SectionDivider />

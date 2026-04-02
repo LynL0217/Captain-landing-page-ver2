@@ -40,12 +40,9 @@ export function BuiltFor() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={vp}
         transition={{ duration: 0.6, ease }}
+        className="mono-label"
         style={{
-          color: "#8AAD66",
-          fontSize: "11px",
-          fontWeight: 700,
-          letterSpacing: "0.13em",
-          textTransform: "uppercase",
+          color: "#076653",
           marginBottom: "24px",
         }}
       >
@@ -94,7 +91,7 @@ export function BuiltFor() {
               background: "rgba(255,255,255,0.45)",
               backdropFilter: "blur(16px)",
               WebkitBackdropFilter: "blur(16px)",
-              border: "1px solid rgba(255,255,255,0.72)",
+              border: "1px solid rgba(255,255,255,0.7)",
               borderRadius: "24px",
               overflow: "hidden",
               boxShadow: "0 8px 40px rgba(7,102,83,0.1)",
@@ -108,8 +105,8 @@ export function BuiltFor() {
               <span
                 style={{
                   display: "inline-block",
-                  background: "rgba(255,255,255,0.65)",
-                  border: "1px solid rgba(255,255,255,0.9)",
+                  background: "rgba(255,255,255,0.75)",
+                  border: "1px solid rgba(255,255,255,0.12)",
                   borderRadius: "100px",
                   padding: "4px 12px",
                   fontSize: "11px",
