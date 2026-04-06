@@ -165,8 +165,7 @@ export default function App() {
   return (
     <div
       style={{
-        background:
-          "linear-gradient(160deg, #faf8f2 0%, #f5f7f0 25%, #f8faf4 50%, #f0f6e8 75%, #edf4e2 100%)",
+        background: "#f5f3ee",
         minHeight: "100vh",
         fontFamily: "'Space Grotesk', sans-serif",
         overflowX: "hidden",

@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import workspaceSettings from "../../assets/workspace-settings.mov";
+import visionHero from "../../assets/vision-hero.png";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const vp = { once: true, margin: "-80px" } as const;
@@ -43,7 +44,7 @@ export function Vision() {
       style={{
         background:
           "linear-gradient(180deg, transparent 0%, rgba(200,190,230,0.18) 40%, rgba(180,200,235,0.12) 100%)",
-        padding: "140px 32px",
+        padding: "80px 32px",
         position: "relative",
         overflow: "hidden",
       }}
@@ -65,127 +66,70 @@ export function Vision() {
       />
 
       <div style={{ maxWidth: "1100px", margin: "0 auto", position: "relative" }}>
-        {/* Label */}
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.6, ease }}
-          className="mono-label"
-          style={{
-            color: "#076653",
-            marginBottom: "24px",
-          }}
-        >
-          Where This Is Going
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.65, ease, delay: 0.1 }}
-          style={{
-            color: "#1E4A14",
-            fontSize: "clamp(28px, 4vw, 54px)",
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.1,
-            maxWidth: "640px",
-            marginBottom: "32px",
-          }}
-        >
-          The operating system for human + AI teams.
-        </motion.h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.65, ease, delay: 0.2 }}
-          style={{ maxWidth: "560px", marginBottom: "80px" }}
-        >
-          <p style={{ color: "#5A566E", fontSize: "16px", lineHeight: 1.8, marginBottom: "16px" }}>
-            Today, Captain turns your tasks into workflows and orchestrates your team.
-          </p>
-          <p style={{ color: "#5A566E", fontSize: "16px", lineHeight: 1.8, marginBottom: "16px" }}>
-            Tomorrow, Captain becomes the shared brain for your entire organization — tracking intent, syncing context across agents, and making sure every piece of work stays aligned with what actually matters.
-          </p>
-          <p style={{ color: "#076653", fontSize: "16px", lineHeight: 1.8, fontWeight: 600 }}>
-            The future isn't humans or AI. It's humans and AI, with Captain flying the plane.
-          </p>
-        </motion.div>
-
-        {/* Phase cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px" }}>
-          {phases.map((p, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 28 }}
+        {/* Top row: text left, illustration right */}
+        <div style={{ display: "flex", alignItems: "center", gap: "56px", marginBottom: "80px" }}>
+          {/* Left */}
+          <div style={{ flex: "1 1 0", minWidth: 0 }}>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={vp}
-              transition={{ duration: 0.7, ease, delay: p.delay }}
-              whileHover={{ y: -4, boxShadow: "0 16px 48px rgba(7,102,83,0.16)" }}
+              transition={{ duration: 0.6, ease }}
+              className="mono-label"
+              style={{ color: "#076653", marginBottom: "24px" }}
+            >
+              Where This Is Going
+            </motion.p>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={vp}
+              transition={{ duration: 0.65, ease, delay: 0.1 }}
               style={{
-                background: p.bg,
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
-                border: `1px solid ${p.border}`,
-                borderRadius: "20px",
-                padding: "32px 28px",
-                position: "relative",
-                boxShadow: "0 4px 24px rgba(7,102,83,0.08)",
-                cursor: "default",
+                color: "#1E4A14",
+                fontSize: "clamp(28px, 4vw, 54px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                marginBottom: "32px",
               }}
             >
-              {p.active && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "16px",
-                    right: "16px",
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "50%",
-                    background: "#8AAD66",
-                    boxShadow: "0 0 10px rgba(138,173,102,0.8)",
-                  }}
-                />
-              )}
-              <p
-                className="mono-label"
-                style={{
-                  color: "#076653",
-                  marginBottom: "10px",
-                  opacity: p.active ? 1 : 0.6,
-                }}
-              >
-                {p.phase}
+              The operating system for human + AI teams.
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={vp}
+              transition={{ duration: 0.65, ease, delay: 0.2 }}
+            >
+              <p style={{ color: "#5A566E", fontSize: "16px", lineHeight: 1.8, marginBottom: "16px" }}>
+                Today, Captain turns your tasks into workflows and orchestrates your team.
               </p>
-              <h3
-                style={{
-                  color: "#076653",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  letterSpacing: "-0.02em",
-                  marginBottom: "10px",
-                  opacity: p.active ? 1 : 0.65,
-                }}
-              >
-                {p.title}
-              </h3>
-              <p
-                style={{
-                  color: "#5A566E",
-                  fontSize: "14px",
-                  lineHeight: 1.7,
-                  opacity: p.active ? 1 : 0.6,
-                }}
-              >
-                {p.description}
+              <p style={{ color: "#5A566E", fontSize: "16px", lineHeight: 1.8, marginBottom: "16px" }}>
+                Tomorrow, Captain becomes the shared brain for your entire organization — tracking intent, syncing context across agents, and making sure every piece of work stays aligned with what actually matters.
+              </p>
+              <p style={{ color: "#076653", fontSize: "16px", lineHeight: 1.8, fontWeight: 600 }}>
+                The future isn't humans or AI. It's humans and AI, with Captain flying the plane.
               </p>
             </motion.div>
-          ))}
+          </div>
+
+          {/* Right: illustration */}
+          <motion.div
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.7, ease, delay: 0.15 }}
+            style={{ flex: "0 0 auto", width: "420px" }}
+          >
+            <img
+              src={visionHero}
+              alt="Human and AI collaboration"
+              style={{ width: "100%", display: "block", filter: "drop-shadow(0 16px 40px rgba(7,102,83,0.12))" }}
+            />
+          </motion.div>
         </div>
 
         {/* Workspace settings demo video */}

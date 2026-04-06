@@ -1,0 +1,165 @@
+
+<canvas id="pie3d" style="width:100%;display:block;"></canvas>
+<script>
+(function(){
+  const C = document.getElementById('pie3d');
+  const W = 680, H = 480;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  C.width = W*dpr; C.height = H*dpr;
+  C.style.aspectRatio = `${W}/${H}`;
+  const g = C.getContext('2d');
+  g.scale(dpr,dpr);
+
+  const dk = window.matchMedia('(prefers-color-scheme:dark)').matches;
+  const fg  = dk ? '#E4E4E4' : '#111111';
+  const fg2 = dk ? '#888888' : '#777777';
+  const boxBg = dk ? '#1E1E1E' : '#FFFFFF';
+  const boxBd = dk ? '#303030' : '#DEDEDE';
+  const ld = dk ? 'rgba(200,200,200,0.18)' : 'rgba(0,0,0,0.14)';
+
+  const CX=312, CY=265, RX=145, RY=52, CH=72;
+
+  const DATA = [
+    { lab:["ACTUAL DEEP","WORK"],      pct:42, src:"Asana 2023",   c:"#74B874", s:"#3C783C" },
+    { lab:["MEETINGS &","SYNCING"],    pct:21, src:"Atlassian",    c:"#1E5636", s:"#102E1C" },
+    { lab:["EMAIL &","MESSAGING"],     pct:15, src:"McKinsey GI",  c:"#DC6E3A", s:"#9A3E12" },
+    { lab:["STATUS","UPDATES"],        pct: 9, src:"Asana 2023",   c:"#C2D23C", s:"#82880E" },
+    { lab:["ASYNC","CATCHING UP"],     pct: 7, src:"ReclaimAI",    c:"#6CB6E2", s:"#2C76AA" },
+    { lab:["CONTEXT","SWITCHING"],     pct: 4, src:"UC Irvine",    c:"#D866A6", s:"#983676" },
+    { lab:["UNCLEAR","OWNERSHIP"],     pct: 2, src:"PMI 2022",     c:"#ECC034", s:"#B68A04" },
+  ];
+
+  const TOTAL=100;
+  let a=-1.319;
+  DATA.forEach(d=>{
+    d.a0=a; d.sw=(d.pct/TOTAL)*Math.PI*2;
+    d.a1=a+d.sw; d.am=a+d.sw/2; a=d.a1;
+  });
+
+  function pt(ang,cx,cy,rx,ry){
+    return [cx+rx*Math.cos(ang), cy+ry*Math.sin(ang)];
+  }
+
+  // Draw cylinder sides back-to-front
+  [...DATA].sort((a,b)=>Math.sin(a.am)-Math.sin(b.am)).forEach(d=>{
+    g.save();
+    g.beginPath();
+    const [sx,sy]=pt(d.a0,CX,CY,RX,RY);
+    g.moveTo(sx,sy);
+    g.ellipse(CX,CY,RX,RY,0,d.a0,d.a1);
+    const [ex,ey]=pt(d.a1,CX,CY,RX,RY);
+    g.lineTo(ex,ey+CH);
+    g.ellipse(CX,CY+CH,RX,RY,0,d.a1,d.a0,true);
+    g.closePath();
+    g.fillStyle=d.s; g.fill();
+    g.strokeStyle=dk?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.22)';
+    g.lineWidth=0.7; g.stroke();
+    g.restore();
+  });
+
+  // Draw top faces
+  DATA.forEach(d=>{
+    g.save();
+    g.beginPath();
+    g.moveTo(CX,CY);
+    g.ellipse(CX,CY,RX,RY,0,d.a0,d.a1);
+    g.closePath();
+    g.fillStyle=d.c; g.fill();
+    g.strokeStyle=dk?'rgba(255,255,255,0.15)':'rgba(0,0,0,0.28)';
+    g.lineWidth=0.8; g.stroke();
+    g.restore();
+  });
+
+  // Divider edges
+  DATA.forEach(d=>{
+    const [tx,ty]=pt(d.a0,CX,CY,RX,RY);
+    const [bx,by]=pt(d.a0,CX,CY+CH,RX,RY);
+    g.beginPath(); g.moveTo(tx,ty); g.lineTo(bx,by);
+    g.strokeStyle=dk?'rgba(255,255,255,0.22)':'rgba(0,0,0,0.42)';
+    g.lineWidth=1.5; g.stroke();
+  });
+
+  const BW=138, BH=60;
+
+  function arcPt(am){
+    return pt(am,CX,CY,RX+13,RY+5);
+  }
+
+  function lbl(bx,by,side,seg){
+    const [ax,ay]=arcPt(seg.am);
+    let ex,ey;
+    if(side==='right'){ex=bx+BW;ey=by+BH/2;}
+    else if(side==='left'){ex=bx;ey=by+BH/2;}
+    else{ex=bx+BW/2;ey=by+BH;}
+
+    // Leader line
+    g.save();
+    g.beginPath();
+    g.moveTo(ax,ay);
+    if(side==='right' && ax>ex+18){
+      g.lineTo(ex+16,ay);
+      g.lineTo(ex,ey);
+    } else {
+      g.lineTo(ex,ey);
+    }
+    g.strokeStyle=ld; g.lineWidth=0.8; g.stroke();
+
+    // Box
+    g.beginPath();
+    if(g.roundRect) g.roundRect(bx,by,BW,BH,4); else g.rect(bx,by,BW,BH);
+    g.fillStyle=boxBg; g.fill();
+    g.strokeStyle=boxBd; g.lineWidth=0.5; g.stroke();
+
+    // Color tab
+    g.beginPath();
+    if(g.roundRect) g.roundRect(bx,by,5,BH,[4,0,0,4]); else g.rect(bx,by,5,BH);
+    g.fillStyle=seg.c; g.fill();
+
+    // Pct
+    g.font=`500 18px var(--font-sans,system-ui)`;
+    g.fillStyle=fg; g.textAlign='left';
+    g.fillText(seg.pct+'%',bx+12,by+22);
+
+    // Labels
+    g.font=`400 8.5px var(--font-sans,system-ui)`;
+    g.fillStyle=fg2;
+    seg.lab.forEach((ln,i)=>g.fillText(ln,bx+12,by+35+i*12));
+
+    // Source
+    g.font=`400 7.5px var(--font-sans,system-ui)`;
+    g.fillStyle=dk?'rgba(255,255,255,0.3)':'rgba(0,0,0,0.3)';
+    g.fillText(seg.src,bx+12,by+56);
+
+    g.restore();
+  }
+
+  // Left labels: Status(3), Email(2), Meetings(1)
+  lbl(8,140,'right',DATA[3]);
+  lbl(8,243,'right',DATA[2]);
+  lbl(8,356,'right',DATA[1]);
+
+  // Top labels: Async(4), Context(5), Unclear(6)
+  lbl(78, 8,'bottom',DATA[4]);
+  lbl(234,8,'bottom',DATA[5]);
+  lbl(388,8,'bottom',DATA[6]);
+
+  // Right label: Deep Work(0)
+  lbl(534,160,'left',DATA[0]);
+
+  // Bottom annotation
+  g.save();
+  g.textAlign='center';
+
+  // 58% highlight
+  g.font=`500 13px var(--font-sans,system-ui)`;
+  g.fillStyle=dk?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.38)';
+  g.fillText('58% coordination overhead  ·  42% actual deep work',CX+20,CY+CH+44);
+
+  // Source line
+  g.font=`400 9px var(--font-sans,system-ui)`;
+  g.fillStyle=dk?'rgba(255,255,255,0.28)':'rgba(0,0,0,0.28)';
+  g.fillText('Sources: Atlassian · McKinsey GI · Asana · UC Irvine · PMI · ReclaimAI',CX+20,CY+CH+62);
+  g.restore();
+
+})();
+</script>

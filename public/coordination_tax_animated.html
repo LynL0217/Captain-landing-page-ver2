@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: transparent;
+    font-family: 'Space Grotesk', sans-serif;
+    color: #0C342C;
+    overflow: hidden;
+  }
+  #wrap { padding: 12px 0 0; }
+  canvas { width: 100%; aspect-ratio: 680/490; display: block; }
+
+  /* Marquee ticker */
+  #ticker-outer {
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  /* Fade edges */
+  #ticker-outer::before,
+  #ticker-outer::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #ticker-outer::before { left: 0;  background: linear-gradient(to right, #f5f3ee, transparent); }
+  #ticker-outer::after  { right: 0; background: linear-gradient(to left,  #f5f3ee, transparent); }
+
+  #ticker-track {
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    animation: scroll-left 40s linear infinite;
+  }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 100px;
+    padding: 8px 16px 8px 10px;
+    box-shadow: 0 2px 12px rgba(7,102,83,0.07);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pill-pct {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #076653;
+  }
+  .pill-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    color: #5A566E;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="pie3d"></canvas>
+  <div id="ticker-outer"><div id="ticker-track"></div></div>
+</div>
+<script>
+(function(){
+const C = document.getElementById('pie3d');
+const dpr = window.devicePixelRatio || 1;
+
+function resizeCanvas() {
+  const cssW = C.offsetWidth || 680;
+  const cssH = Math.round(cssW * 490 / 680);
+  C.width  = Math.round(cssW * dpr);
+  C.height = Math.round(cssH * dpr);
+  // Report actual document height to parent so iframe resizes to fit
+  requestAnimationFrame(() => {
+    window.parent.postMessage({ type: 'iframeHeight', height: document.body.scrollHeight }, '*');
+  });
+}
+resizeCanvas();
+new ResizeObserver(resizeCanvas).observe(C);
+
+const W = 680, H = 490;
+const g = C.getContext('2d');
+
+const fg    = '#0C342C';
+const fg2   = '#5A566E';
+const boxBd = 'rgba(7,102,83,0.15)';
+const ld    = 'rgba(7,102,83,0.22)';
+
+const CX = 312, CY = 190, RX = 142, RY = 51;
+
+const DATA = [
+  { lab:["ACTUAL DEEP","WORK"],   pct:42, c:"#8AAD66", s:"#4a7535", th:32,
+    ticker:"Actual deep work · 42%" },
+  { lab:["MEETINGS &","SYNCING"], pct:21, c:"#076653", s:"#033d31", th:118,
+    ticker:"Meetings & syncing · 21% — Atlassian: 62 meetings/month, half rated unproductive" },
+  { lab:["EMAIL &","MESSAGING"],  pct:15, c:"#DA6A38", s:"#983A10", th:94,
+    ticker:"Email & messaging · 15% — McKinsey: 2.6 hrs/day in inbox" },
+  { lab:["STATUS","UPDATES"],     pct: 9, c:"#C0D038", s:"#808808", th:72,
+    ticker:"Status updates · 9% — reporting on work instead of doing it" },
+  { lab:["ASYNC","CATCH-UP"],     pct: 7, c:"#68B4E0", s:"#2874A8", th:58,
+    ticker:"Async catching up · 7% — 20–40 min per absence to reabsorb context" },
+  { lab:["CONTEXT","SWITCHING"],  pct: 4, c:"#D464A4", s:"#943474", th:48,
+    ticker:"Context switching · 4% — UC Irvine: 23 min refocus cost per interruption" },
+  { lab:["UNCLEAR","OWNERSHIP"],  pct: 2, c:"#E8BE34", s:"#B08804", th:40,
+    ticker:"Unclear ownership · 2% — PMI: costs $109M per $1B in project spend" },
+];
+
+let ang = -1.319;
+DATA.forEach(d => {
+  d.a0 = ang; d.sw = (d.pct / 100) * Math.PI * 2;
+  d.a1 = ang + d.sw; d.am = ang + d.sw / 2; ang = d.a1;
+});
+
+function ep(a, cx, cy, rx, ry) { return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+let t0 = null;
+const STAGGER = 90, DUR = 720;
+const LABEL_DELAY = DATA.length * STAGGER + DUR + 120;
+
+function frame(ts) {
+  if (!t0) t0 = ts;
+  const el = ts - t0;
+  const hs = DATA.map((d, i) => {
+    const e = el - i * STAGGER;
+    if (e <= 0) return 0;
+    const base = d.th * easeOut(Math.min(e / DUR, 1));
+    const idle = el - (i * STAGGER + DUR);
+    if (idle > 0) return base + 3 * Math.sin((idle / 2000) * Math.PI * 2 + i * 1.1);
+    return base;
+  });
+  const la = Math.max(0, Math.min((el - LABEL_DELAY) / 380, 1));
+  draw(hs, la);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const order = DATA.map((_, i) => i).sort((a, b) => Math.sin(DATA[a].am) - Math.sin(DATA[b].am));
+
+function draw(hs, la) {
+  const scaleX = C.width  / dpr / W;
+  const scaleY = C.height / dpr / H;
+  g.save();
+  g.scale(scaleX * dpr, scaleY * dpr);
+  g.clearRect(0, 0, W, H);
+
+  order.forEach(i => {
+    const d = DATA[i], ch = hs[i];
+    if (ch < 1) return;
+    g.save();
+    g.beginPath();
+    const [sx, sy] = ep(d.a0, CX, CY, RX, RY);
+    g.moveTo(sx, sy);
+    g.ellipse(CX, CY, RX, RY, 0, d.a0, d.a1);
+    const [ex, ey] = ep(d.a1, CX, CY, RX, RY);
+    g.lineTo(ex, ey + ch);
+    g.ellipse(CX, CY + ch, RX, RY, 0, d.a1, d.a0, true);
+    g.closePath();
+    g.fillStyle = d.s; g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.1)';
+    g.lineWidth = 0.6; g.stroke();
+    g.restore();
+  });
+
+  DATA.forEach(d => {
+    g.save();
+    g.beginPath();
+    g.moveTo(CX, CY);
+    g.ellipse(CX, CY, RX, RY, 0, d.a0, d.a1);
+    g.closePath();
+    g.fillStyle = d.c; g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.16)';
+    g.lineWidth = 0.7; g.stroke();
+    g.restore();
+  });
+
+  DATA.forEach((d, i) => {
+    const ch = hs[i];
+    if (ch < 1) return;
+    const [tx, ty] = ep(d.a0, CX, CY, RX, RY);
+    const [bx, by] = ep(d.a0, CX, CY + ch, RX, RY);
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(bx, by);
+    g.strokeStyle = 'rgba(0,0,0,0.26)';
+    g.lineWidth = 1.3; g.stroke();
+  });
+
+  if (la > 0) {
+    g.save(); g.globalAlpha = la;
+    drawLabels();
+    g.restore();
+  }
+  g.restore();
+}
+
+const BW = 136, BH = 56;
+
+// Special tall light-green box for DATA[0] (42% deep work)
+// Bottom aligns with 21% box: 326 + 56 = 382; box starts at 130 → TH = 252
+function lblDeepWork(bx, by, seg) {
+  const TH = 252;
+  const [ax, ay] = ep(seg.am, CX, CY, RX + 13, RY + 5);
+  const ex = bx, ey = by + 30;
+
+  g.save();
+  // Leader line
+  g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey);
+  g.strokeStyle = ld; g.lineWidth = 0.8; g.stroke();
+
+  // Box — light green fill
+  g.beginPath();
+  if (g.roundRect) g.roundRect(bx, by, BW, TH, 10); else g.rect(bx, by, BW, TH);
+  g.fillStyle = 'rgba(138,173,102,0.18)'; g.fill();
+  g.strokeStyle = 'rgba(138,173,102,0.45)'; g.lineWidth = 0.8; g.stroke();
+
+  // Left accent tab
+  g.beginPath();
+  if (g.roundRect) g.roundRect(bx, by, 4, TH, [10, 0, 0, 10]); else g.rect(bx, by, 4, TH);
+  g.fillStyle = seg.c; g.fill();
+
+  // Pct
+  g.font = `700 17px 'Space Grotesk', sans-serif`;
+  g.fillStyle = '#076653'; g.textAlign = 'left';
+  g.fillText(seg.pct + '%', bx + 11, by + 22);
+
+  // Label lines
+  g.font = `400 8px 'Space Mono', monospace`;
+  g.fillStyle = fg2;
+  seg.lab.forEach((ln, i) => g.fillText(ln, bx + 11, by + 36 + i * 11));
+
+  // Big warning icon centered in lower portion of box
+  g.font = `72px serif`;
+  g.textAlign = 'center';
+  g.fillStyle = '#F5C400';
+  g.fillText('\u26A0\uFE0E', bx + BW / 2 + 2, by + TH - 52);
+
+  g.restore();
+}
+
+function lbl(bx, by, side, seg) {
+  const [ax, ay] = ep(seg.am, CX, CY, RX + 13, RY + 5);
+  let ex, ey;
+  if (side === 'r') { ex = bx; ey = by + BH / 2; }
+  else if (side === 'l') { ex = bx + BW; ey = by + BH / 2; }
+  else { ex = bx + BW / 2; ey = by + BH; }
+
+  g.save();
+  g.beginPath();
+  g.moveTo(ax, ay);
+  if (side === 'l' && ax > ex + 15) { g.lineTo(ex + 13, ay); g.lineTo(ex, ey); }
+  else { g.lineTo(ex, ey); }
+  g.strokeStyle = ld; g.lineWidth = 0.8; g.stroke();
+
+  g.beginPath();
+  if (g.roundRect) g.roundRect(bx, by, BW, BH, 8); else g.rect(bx, by, BW, BH);
+  g.fillStyle = 'rgba(255,255,255,0.82)'; g.fill();
+  g.strokeStyle = boxBd; g.lineWidth = 0.5; g.stroke();
+
+  g.beginPath();
+  if (g.roundRect) g.roundRect(bx, by, 4, BH, [8, 0, 0, 8]); else g.rect(bx, by, 4, BH);
+  g.fillStyle = seg.c; g.fill();
+
+  g.font = `700 17px 'Space Grotesk', sans-serif`;
+  g.fillStyle = '#076653'; g.textAlign = 'left';
+  g.fillText(seg.pct + '%', bx + 11, by + 20);
+
+  g.font = `400 8px 'Space Mono', monospace`;
+  g.fillStyle = fg2;
+  seg.lab.forEach((ln, i) => g.fillText(ln, bx + 11, by + 32 + i * 11));
+  g.restore();
+}
+
+function drawLabels() {
+  lbl(8, 124, 'l', DATA[3]);
+  lbl(8, 218, 'l', DATA[2]);
+  lbl(8, 326, 'l', DATA[1]);
+  lbl(72,  8, 'b', DATA[4]);
+  lbl(226, 8, 'b', DATA[5]);
+  lbl(380, 8, 'b', DATA[6]);
+  lblDeepWork(534, 130, DATA[0]);
+
+  g.save();
+  g.textAlign = 'center';
+  g.font = `500 11px 'Space Grotesk', sans-serif`;
+  g.fillStyle = 'rgba(7,102,83,0.4)';
+  g.fillText('58% coordination overhead  ·  tower height = coordination drag', CX + 30, 426);
+  g.font = `400 8.5px 'Space Mono', monospace`;
+  g.fillStyle = 'rgba(7,102,83,0.25)';
+  g.fillText('Sources: Atlassian · McKinsey GI · Asana · UC Irvine · PMI · ReclaimAI', CX + 30, 442);
+  g.restore();
+}
+
+// Build marquee ticker
+setTimeout(() => {
+  const track = document.getElementById('ticker-track');
+  const outer = document.getElementById('ticker-outer');
+  // Duplicate for seamless loop
+  [1, 2].forEach(() => {
+    DATA.forEach(d => {
+      const pill = document.createElement('div');
+      pill.className = 'pill';
+      pill.innerHTML = `
+        <span class="pill-dot" style="background:${d.c}"></span>
+        <span class="pill-pct">${d.pct}%</span>
+        <span class="pill-label">${d.lab.join(' ')}</span>
+      `;
+      track.appendChild(pill);
+    });
+  });
+  outer.style.opacity = '1';
+  // Re-report height now that ticker has content
+  requestAnimationFrame(() => {
+    window.parent.postMessage({ type: 'iframeHeight', height: document.body.scrollHeight }, '*');
+  });
+}, LABEL_DELAY + 500);
+
+})();
+</script>
+</body>
+</html>

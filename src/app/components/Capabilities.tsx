@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import howItWorksHero from "../../assets/how-it-works-hero.png";
 import recurringTasks from "../../assets/recurring-tasks.mov";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -41,58 +42,73 @@ export function Capabilities() {
   return (
     <section
       id="how-it-works"
-      style={{ padding: "140px 32px", maxWidth: "1100px", margin: "0 auto" }}
+      style={{ padding: "80px 32px", maxWidth: "1100px", margin: "0 auto" }}
     >
-      {/* Label */}
-      <motion.p
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.6, ease }}
-        className="mono-label"
-        style={{
-          color: "#076653",
-          marginBottom: "28px",
-        }}
-      >
-        How Captain Works
-      </motion.p>
-
-      {/* Headline */}
-      <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.65, ease, delay: 0.1 }}
-        style={{ marginBottom: "72px" }}
-      >
-        <h2
-          style={{
-            color: "#1E4A14",
-            fontSize: "clamp(28px, 3vw, 44px)",
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.1,
-            maxWidth: "560px",
-            marginBottom: "16px",
-          }}
-        >
-          From conversation to{" "}
-          <span
-            style={{
-              background: "linear-gradient(135deg, #8AAD66, #076653)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
+      {/* Header row: text left, illustration right */}
+      <div style={{ display: "flex", alignItems: "center", gap: "48px", marginBottom: "72px" }}>
+        {/* Left: label + headline + description */}
+        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.6, ease }}
+            className="mono-label"
+            style={{ color: "#076653", marginBottom: "28px" }}
           >
-            completed work.
-          </span>
-        </h2>
-        <p style={{ color: "#0C342C", fontSize: "17px", lineHeight: 1.7, maxWidth: "500px" }}>
-          Captain follows the work from start to finish — so your team can focus on what matters.
-        </p>
-      </motion.div>
+            How Captain Works
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.65, ease, delay: 0.1 }}
+          >
+            <h2
+              style={{
+                color: "#1E4A14",
+                fontSize: "clamp(28px, 3vw, 44px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                maxWidth: "560px",
+                marginBottom: "16px",
+              }}
+            >
+              From conversation to{" "}
+              <span
+                style={{
+                  background: "linear-gradient(135deg, #8AAD66, #076653)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                completed work.
+              </span>
+            </h2>
+            <p style={{ color: "#0C342C", fontSize: "17px", lineHeight: 1.7, maxWidth: "500px" }}>
+              Captain follows the work from start to finish — so your team can focus on what matters.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Right: illustration */}
+        <motion.div
+          initial={{ opacity: 0, x: 32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={vp}
+          transition={{ duration: 0.7, ease, delay: 0.15 }}
+          style={{ flex: "0 0 auto", width: "420px" }}
+        >
+          <img
+            src={howItWorksHero}
+            alt="Captain orchestration illustration"
+            style={{ width: "100%", display: "block", filter: "drop-shadow(0 16px 40px rgba(7,102,83,0.15))" }}
+          />
+        </motion.div>
+      </div>
 
       {/* 4 steps in a row */}
       <div

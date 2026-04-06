@@ -118,7 +118,7 @@ export function Integrations() {
   return (
     <section
       id="integrations"
-      style={{ padding: "140px 0", overflow: "hidden" }}
+      style={{ padding: "80px 0", overflow: "hidden" }}
     >
       {/* Header */}
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 32px", marginBottom: "64px" }}>
@@ -216,7 +216,7 @@ export function Integrations() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={vp}
         transition={{ duration: 0.7, ease, delay: 0.2 }}
-        style={{ marginTop: "48px", padding: "0 48px", display: "flex", justifyContent: "center" }}
+        style={{ marginTop: "48px", padding: "0 32px", display: "flex", justifyContent: "center", maxWidth: "1100px", margin: "48px auto 0" }}
       >
         <div
           style={{

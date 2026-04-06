@@ -33,49 +33,77 @@ const personas = [
 
 export function BuiltFor() {
   return (
-    <section style={{ padding: "140px 32px", maxWidth: "1100px", margin: "0 auto" }}>
-      {/* Label */}
-      <motion.p
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.6, ease }}
-        className="mono-label"
-        style={{
-          color: "#076653",
-          marginBottom: "24px",
-        }}
-      >
-        Built For
-      </motion.p>
+    <section style={{ padding: "80px 32px", maxWidth: "1100px", margin: "0 auto" }}>
+      {/* Top row: video left (~58%), text right (~42%) */}
+      <div style={{ display: "flex", alignItems: "center", gap: "64px", marginBottom: "72px" }}>
+        {/* Left: video */}
+        <motion.div
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={vp}
+          transition={{ duration: 0.7, ease }}
+          style={{ flex: "0 0 58%", minWidth: 0 }}
+        >
+          <div
+            style={{
+              borderRadius: "20px",
+              overflow: "hidden",
+              boxShadow: "0 12px 48px rgba(7,102,83,0.18)",
+              border: "1px solid rgba(255,255,255,0.7)",
+            }}
+          >
+            <video
+              src={chiefOfStaff}
+              autoPlay
+              loop
+              muted
+              playsInline
+              style={{ width: "100%", display: "block" }}
+            />
+          </div>
+        </motion.div>
 
-      <motion.h2
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.65, ease, delay: 0.1 }}
-        style={{
-          color: "#076653",
-          fontSize: "clamp(28px, 4vw, 54px)",
-          fontWeight: 700,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.1,
-          maxWidth: "580px",
-          marginBottom: "16px",
-        }}
-      >
-        Small teams that punch above their weight.
-      </motion.h2>
+        {/* Right: label + headline + description */}
+        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.6, ease }}
+            className="mono-label"
+            style={{ color: "#076653", marginBottom: "24px" }}
+          >
+            Built For
+          </motion.p>
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.6, ease, delay: 0.2 }}
-        style={{ color: "#5A566E", fontSize: "16px", marginBottom: "72px" }}
-      >
-        Captain.ai is for teams of 3–15 using AI agents every day.
-      </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.65, ease, delay: 0.1 }}
+            style={{
+              color: "#076653",
+              fontSize: "clamp(24px, 3vw, 42px)",
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.15,
+              marginBottom: "20px",
+            }}
+          >
+            Small teams that punch above their weight.
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={vp}
+            transition={{ duration: 0.6, ease, delay: 0.2 }}
+            style={{ color: "#5A566E", fontSize: "17px", lineHeight: 1.75 }}
+          >
+            Captain.ai is for teams of 3–15 using AI agents every day.
+          </motion.p>
+        </div>
+      </div>
 
       {/* Persona cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
@@ -137,33 +165,6 @@ export function BuiltFor() {
         ))}
       </div>
 
-      {/* Chief of Staff demo video */}
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={vp}
-        transition={{ duration: 0.7, ease, delay: 0.2 }}
-        style={{ marginTop: "48px", display: "flex", justifyContent: "center" }}
-      >
-        <div
-          style={{
-            width: "100%",
-            borderRadius: "24px",
-            overflow: "hidden",
-            boxShadow: "0 16px 64px rgba(7,102,83,0.2)",
-            border: "1px solid rgba(255,255,255,0.7)",
-          }}
-        >
-          <video
-            src={chiefOfStaff}
-            autoPlay
-            loop
-            muted
-            playsInline
-            style={{ width: "100%", display: "block" }}
-          />
-        </div>
-      </motion.div>
     </section>
   );
 }

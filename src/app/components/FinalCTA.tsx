@@ -8,7 +8,7 @@ export function FinalCTA() {
     <section
       id="cta"
       style={{
-        padding: "180px 32px",
+        padding: "100px 32px",
         textAlign: "center",
         position: "relative",
         overflow: "hidden",
